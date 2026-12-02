@@ -15,7 +15,7 @@ mean abundance across samples are shown."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">rgi2lab</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,7 @@ mean abundance across samples are shown.</p>
 <span>  group <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  feature_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  feature_label_wrap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  top_n <span class="op">=</span> <span class="fl">30</span>,</span>
 <span>  transform <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"log10"</span>, <span class="st">"none"</span>, <span class="st">"clr"</span>, <span class="st">"presence"</span><span class="op">)</span>,</span>
 <span>  pseudocount <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -118,6 +119,18 @@ axis, instead of <code>sample</code>. It must have one value per sample.</p></dd
 <dt id="arg-feature-label">feature_label<a class="anchor" aria-label="anchor" href="#arg-feature-label"></a></dt>
 <dd><p>Optional column to label the features with on the y
 axis, with one value per feature.</p></dd>
+
+
+<dt id="arg-feature-label-wrap">feature_label_wrap<a class="anchor" aria-label="anchor" href="#arg-feature-label-wrap"></a></dt>
+<dd><p>If <code>TRUE</code> (the default), feature labels on the
+y axis that are longer than 40 characters, such as CARD's longer gene
+names ("Staphylococcus aureus mupA conferring resistance to
+mupirocin"), are wrapped onto two lines (at about 40 characters, or
+wider for labels too long to fit two lines of 40). This leaves more of
+the plot's width for the tiles, so that narrow panels and sample labels
+fit, but two-line labels need taller rows: if neighbouring labels
+overlap, make the plot taller. <code>FALSE</code> keeps each label on one line.
+Applies to any <code>feature</code>, and to <code>feature_label</code>.</p></dd>
 
 
 <dt id="arg-top-n">top_n<a class="anchor" aria-label="anchor" href="#arg-top-n"></a></dt>

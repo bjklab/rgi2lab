@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rgi2lab</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,12 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.1" id="rgi2lab-011">rgi2lab 0.1.1<a class="anchor" aria-label="anchor" href="#rgi2lab-011"></a></h2>
+<ul><li>
+<code><a href="../reference/rgi_heatmap.html">rgi_heatmap()</a></code> gains <code>feature_label_wrap</code> (<code>TRUE</code> by default), which wraps feature labels longer than 40 characters, such as CARD’s longer gene names, onto two lines. This leaves more of the plot’s width for the tiles, so that narrow panels’ labels and the sample labels fit. Set it to <code>FALSE</code> to keep each label on one line.</li>
+<li>The heatmaps in <code><a href="../articles/rgi-heatmap.html">vignette("rgi-heatmap")</a></code> are taller, to fit the two-line labels.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="rgi2lab-010">rgi2lab 0.1.0<a class="anchor" aria-label="anchor" href="#rgi2lab-010"></a></h2>
 <ul><li>First version, with four core functions, following the design of sylph2lab and funprofiler2lab: <code><a href="../reference/rgi_aggregate.html">rgi_aggregate()</a></code>, <code><a href="../reference/rgi_timeline.html">rgi_timeline()</a></code>, <code><a href="../reference/rgi_heatmap.html">rgi_heatmap()</a></code> and <code><a href="../reference/rgi_feature_plot.html">rgi_feature_plot()</a></code> (with <code><a href="../reference/rgi_feature_abundance.html">rgi_feature_abundance()</a></code> for its values).</li>
 <li>
@@ -53,7 +59,8 @@
 <li>Example <code>rgi bwt</code> results of 18 runs and the run table from BioProject PRJNA1556220 (<code><a href="../reference/rgi_example.html">rgi_example()</a></code>).</li>
 <li>A pkgdown website, <a href="https://bjklab.github.io/rgi2lab/" class="uri">https://bjklab.github.io/rgi2lab/</a>, built and deployed to the <code>gh-pages</code> branch by a GitHub Actions workflow on every push to <code>main</code>.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

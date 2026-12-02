@@ -18,6 +18,7 @@ rgi_heatmap(
   group = NULL,
   sample_label = NULL,
   feature_label = NULL,
+  feature_label_wrap = TRUE,
   top_n = 30,
   transform = c("log10", "none", "clr", "presence"),
   pseudocount = NULL,
@@ -68,6 +69,18 @@ rgi_heatmap(
 
   Optional column to label the features with on the y axis, with one
   value per feature.
+
+- feature_label_wrap:
+
+  If `TRUE` (the default), feature labels on the y axis that are longer
+  than 40 characters, such as CARD's longer gene names ("Staphylococcus
+  aureus mupA conferring resistance to mupirocin"), are wrapped onto two
+  lines (at about 40 characters, or wider for labels too long to fit two
+  lines of 40). This leaves more of the plot's width for the tiles, so
+  that narrow panels and sample labels fit, but two-line labels need
+  taller rows: if neighbouring labels overlap, make the plot taller.
+  `FALSE` keeps each label on one line. Applies to any `feature`, and to
+  `feature_label`.
 
 - top_n:
 
