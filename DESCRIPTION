@@ -1,0 +1,44 @@
+Package: rgi2lab
+Type: Package
+Title: Aggregate and Visualize 'RGI' Antimicrobial Resistance Gene Results
+Version: 0.1.0
+Authors@R:
+    person("Brendan J.", "Kelly", email = "brendank@upenn.edu",
+           role = c("aut", "cre"))
+Description: Downstream processing for the read-mapping results of the
+    Resistance Gene Identifier (RGI) 'rgi bwt' against the Comprehensive
+    Antibiotic Resistance Database (CARD), for example as made with the
+    'sra2lab' functions rgi_runs() and rgi_local(). Reads and combines the
+    per-sample gene mapping results and mapping statistics, filters genes
+    by coverage, normalises read counts (reads per kilobase per million),
+    joins sample metadata (such as an SRA run table), and makes 'ggplot2'
+    figures: cohort sampling timelines, heatmaps of resistance genes, gene
+    families, drug classes and resistance mechanisms, and focused plots of
+    the abundance of one gene or drug class, optionally centred log-ratio
+    (CLR) transformed.
+URL: https://bjklab.github.io/rgi2lab/, https://github.com/bjklab/rgi2lab
+BugReports: https://github.com/bjklab/rgi2lab/issues
+Depends:
+    R (>= 4.1)
+Imports:
+    dplyr (>= 1.1.0),
+    ggplot2 (>= 3.5.0),
+    ggtext,
+    patchwork,
+    readr,
+    rlang,
+    scales (>= 1.3.0),
+    stats,
+    tibble,
+    utils
+Suggests:
+    ggbeeswarm,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+License: MIT + file LICENSE
+Encoding: UTF-8
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

@@ -1,0 +1,60 @@
+## Files you need
+
+rgi2lab works on files you already have, made by RGI's read-mapping command,
+`rgi bwt` (usually through [sra2lab](https://github.com/bjklab/sra2lab)), and
+downloaded from NCBI. A typical analysis directory looks like this:
+
+```
+~/projects/
+├── localDB/                            <- CARD data loaded by RGI (shared)
+└── PRJNA1556220/                       <- analysis directory (working directory)
+    └── data/
+        ├── PRJNA1556220_runs.csv       <- run metadata
+        └── rgi/                        <- rgi bwt results, per run:
+            ├── SRR41520873_kma.gene_mapping_data.txt
+            ├── SRR41520873_kma.overall_mapping_stats.txt
+            └── ...
+```
+
+**CARD.** `rgi bwt` maps each sample's reads to the reference sequences of
+the Comprehensive Antibiotic Resistance Database (CARD), loaded with
+`rgi load --local` into `localDB`. rgi2lab never reads the database: what
+each gene is (its AMR gene family, the drug classes it confers resistance
+to, and its resistance mechanism) is already in the results. But the
+results depend on the CARD version as well as the RGI version, so record
+both for your methods (`rgi database --version --local`).
+
+**Run metadata.** `sra2lab::get_bioproject_runs()` returns one row per SRA
+run, with the BioSample attributes the submitters gave (subject, collection
+date, body site, ...). Save it next to the results:
+
+```{r get-runs, eval = FALSE}
+runs <- sra2lab::get_bioproject_runs("PRJNA1556220")
+write.csv(runs, "data/PRJNA1556220_runs.csv", row.names = FALSE)
+```
+
+For local reads mapped with `sra2lab::rgi_local()`, use your own specimen
+table instead, with one row per specimen ID.
+
+**The RGI results** come from `sra2lab::rgi_runs()` or `rgi_local()`: for
+each sample and aligner, files named
+`<id>_<aligner>[_wildcard][_other_models].<output>`. rgi2lab reads two of
+them: `gene_mapping_data.txt`, the reads mapped to each resistance gene, and
+`overall_mapping_stats.txt`, the sample's total and mapped reads, which are
+needed for reads per kilobase per million (RPKM). Keep them together in one
+directory. See `vignette("rgi-workflow", package = "sra2lab")`.
+
+### The example data
+
+rgi2lab ships the `rgi bwt` results of 18 runs from BioProject
+[PRJNA1556220](https://www.ncbi.nlm.nih.gov/sra/PRJNA1556220), "Microbiome
+changes in the peri-heart transplant setting", mapped with
+`sra2lab::rgi_runs()` (KMA aligner, CARD 4.0.2): the 8 runs of the sra2lab
+RGI vignette, plus repeat stool and perirectal swabs from the same
+subjects, so that five subjects have two to six samples each. They are the
+same runs as the example data of
+[sylph2lab](https://github.com/bjklab/sylph2lab) and
+[funprofiler2lab](https://github.com/bjklab/funprofiler2lab). It also ships
+the run table for all 67 runs of the BioProject. `rgi_example()` gives
+their paths, which stand in for `data/rgi` and `data/PRJNA1556220_runs.csv`
+below.

@@ -1,0 +1,18 @@
+
+**********************************************
+Stats for BAM file(s): 
+**********************************************
+
+Total reads:       12750611
+Mapped reads:      16996	(0.133296%)
+Forward strand:    970169	(7.6088%)
+Reverse strand:    11780442	(92.3912%)
+Failed QC:         0	(0%)
+Duplicates:        0	(0%)
+Paired-end reads:  12750572	(99.9997%)
+'Proper-pairs':    0	(0%)
+Both pairs mapped: 14074	(0.110379%)
+Read 1:            6375286
+Read 2:            6375286
+Singletons:        2922	(0.0229166%)
+

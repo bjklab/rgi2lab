@@ -1,0 +1,51 @@
+url: https://bjklab.github.io/rgi2lab/
+
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Combine results
+    desc: >
+      Read a project's rgi bwt results into one table, filtered and
+      normalised, with sample metadata; and read the mapping statistics.
+    contents:
+      - rgi_aggregate
+      - rgi_mapping_stats
+  - title: Plot the cohort
+    desc: >
+      See how the cohort was sampled: one row per subject, one point per
+      sample.
+    contents:
+      - rgi_timeline
+  - title: Plot abundances
+    desc: >
+      A samples x resistance genes heatmap of genes, gene families, drug
+      classes or mechanisms, and a focused plot of one gene or drug class
+      across samples, subjects and groups, raw or CLR-transformed.
+    contents:
+      - rgi_heatmap
+      - rgi_feature_plot
+      - rgi_feature_abundance
+  - title: Example data
+    desc: >
+      rgi bwt results and run metadata from BioProject PRJNA1556220,
+      installed with the package.
+    contents:
+      - rgi_example
+  - title: Package
+    contents:
+      - rgi2lab-package
+
+articles:
+  - title: Workflow
+    navbar: Workflow
+    contents:
+      - rgi-aggregate
+      - rgi-timeline
+      - rgi-heatmap
+      - rgi-feature-plot
