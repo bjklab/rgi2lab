@@ -52,6 +52,15 @@
 #'   axis, instead of `sample`. It must have one value per sample.
 #' @param feature_label Optional column to label the features with on the y
 #'   axis, with one value per feature.
+#' @param feature_label_wrap If `TRUE` (the default), feature labels on the
+#'   y axis that are longer than 40 characters, such as CARD's longer gene
+#'   names ("Staphylococcus aureus mupA conferring resistance to
+#'   mupirocin"), are wrapped onto two lines (at about 40 characters, or
+#'   wider for labels too long to fit two lines of 40). This leaves more of
+#'   the plot's width for the tiles, so that narrow panels and sample labels
+#'   fit, but two-line labels need taller rows: if neighbouring labels
+#'   overlap, make the plot taller. `FALSE` keeps each label on one line.
+#'   Applies to any `feature`, and to `feature_label`.
 #' @param top_n Number of features to show, those with the highest mean
 #'   abundance across samples (for `transform = "presence"`, those detected
 #'   in the most samples). `Inf` shows all.
@@ -95,12 +104,13 @@
 rgi_heatmap <- function(data, feature = "aro_term", abundance = "rpkm",
                         sample = "sample_id", group = NULL,
                         sample_label = NULL, feature_label = NULL,
-                        top_n = 30,
+                        feature_label_wrap = TRUE, top_n = 30,
                         transform = c("log10", "none", "clr", "presence"),
                         pseudocount = NULL,
                         cluster = c("none", "features", "samples", "both"),
                         split = NULL, palette = "viridis") {
   check_data(data)
+  check_flag(feature_label_wrap, "feature_label_wrap")
   for (arg in c("feature", "abundance", "sample")) {
     check_string(get(arg), arg)
   }
@@ -213,7 +223,7 @@ rgi_heatmap <- function(data, feature = "aro_term", abundance = "rpkm",
     x_labels <- stats::setNames(sample_info[[sample_label]],
                                 sample_info$sample)
   }
-  y_labels <- ggplot2::waiver()
+  y_labels <- function(x) x
   if (!is.null(feature_label)) {
     labs_tab <- dplyr::distinct(long[!is.na(long$label) &
                                        !is.na(long$feature),
@@ -226,6 +236,10 @@ rgi_heatmap <- function(data, feature = "aro_term", abundance = "rpkm",
       lab <- unname(label_map[x])
       ifelse(is.na(lab), x, lab)
     }
+  }
+  if (feature_label_wrap) {
+    unwrapped <- y_labels
+    y_labels <- function(x) wrap_label(unwrapped(x), width = 40)
   }
 
   if (transform == "presence") {
@@ -275,6 +289,24 @@ rgi_heatmap <- function(data, feature = "aro_term", abundance = "rpkm",
 }
 
 # Internal helpers ---------------------------------------------------------
+
+# Wraps labels longer than `width` characters at spaces onto two lines (or
+# `max_lines`). Labels that would need more lines at `width` are wrapped
+# more widely instead, so no label has more than `max_lines` lines. A label
+# with no space to break at is left whole.
+wrap_label <- function(x, width = 40, max_lines = 2) {
+  vapply(x, function(s) {
+    if (is.na(s) || nchar(s) <= width) return(s)
+    w <- width
+    repeat {
+      # strwrap() keeps lines shorter than its `width`; allow `w` itself
+      lines <- strwrap(s, width = w + 1)
+      if (length(lines) <= max_lines) break
+      w <- w + 1
+    }
+    paste(lines, collapse = "\n")
+  }, character(1), USE.NAMES = FALSE)
+}
 
 # CARD classification columns that hold several values, separated by "; ".
 card_multi_cols <- c("amr_gene_family", "drug_class", "resistance_mechanism")

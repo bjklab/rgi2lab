@@ -12,6 +12,7 @@ rgi_heatmap(
   group = NULL,
   sample_label = NULL,
   feature_label = NULL,
+  feature_label_wrap = TRUE,
   top_n = 30,
   transform = c("log10", "none", "clr", "presence"),
   pseudocount = NULL,
@@ -45,6 +46,16 @@ axis, instead of \code{sample}. It must have one value per sample.}
 
 \item{feature_label}{Optional column to label the features with on the y
 axis, with one value per feature.}
+
+\item{feature_label_wrap}{If \code{TRUE} (the default), feature labels on the
+y axis that are longer than 40 characters, such as CARD's longer gene
+names ("Staphylococcus aureus mupA conferring resistance to
+mupirocin"), are wrapped onto two lines (at about 40 characters, or
+wider for labels too long to fit two lines of 40). This leaves more of
+the plot's width for the tiles, so that narrow panels and sample labels
+fit, but two-line labels need taller rows: if neighbouring labels
+overlap, make the plot taller. \code{FALSE} keeps each label on one line.
+Applies to any \code{feature}, and to \code{feature_label}.}
 
 \item{top_n}{Number of features to show, those with the highest mean
 abundance across samples (for \code{transform = "presence"}, those detected
