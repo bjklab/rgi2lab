@@ -16,8 +16,8 @@ Documentation, with a worked vignette for each function:
 ## Installation
 
 ```r
-# install.packages("remotes")
-remotes::install_github("bjklab/rgi2lab")
+# install.packages("pak")
+pak::pak("bjklab/rgi2lab")
 ```
 
 ## Functions
@@ -68,8 +68,8 @@ Each function has a vignette, worked through on the example data:
 - `vignette("rgi-heatmap", package = "rgi2lab")`: gene and drug class heatmaps
 - `vignette("rgi-feature-plot", package = "rgi2lab")`: one gene or drug class, with or without CLR
 
-Install with `remotes::install_github("bjklab/rgi2lab", build_vignettes = TRUE)`
-to have them available locally.
+`pak::pak()` installs the package without building its vignettes; read
+them on the website, <https://bjklab.github.io/rgi2lab/articles/>.
 
 ## Notes on abundances and CLR
 
