@@ -18,8 +18,8 @@ Documentation, with a worked vignette for each function:
 
 ``` r
 
-# install.packages("remotes")
-remotes::install_github("bjklab/rgi2lab")
+# install.packages("pak")
+pak::pak("bjklab/rgi2lab")
 ```
 
 ## Functions
@@ -76,9 +76,9 @@ Each function has a vignette, worked through on the example data:
 - [`vignette("rgi-feature-plot", package = "rgi2lab")`](https://bjklab.github.io/rgi2lab/articles/rgi-feature-plot.md):
   one gene or drug class, with or without CLR
 
-Install with
-`remotes::install_github("bjklab/rgi2lab", build_vignettes = TRUE)` to
-have them available locally.
+[`pak::pak()`](https://pak.r-lib.org/reference/pak.html) installs the
+package without building its vignettes; read them on the website,
+<https://bjklab.github.io/rgi2lab/articles/>.
 
 ## Notes on abundances and CLR
 
