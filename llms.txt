@@ -9,7 +9,8 @@ RGI functions of [sra2lab](https://github.com/bjklab/sra2lab)
 counterpart of [sylph2lab](https://github.com/bjklab/sylph2lab), for
 taxonomic profiles, and
 [funprofiler2lab](https://github.com/bjklab/funprofiler2lab), for
-functional profiles.
+functional profiles. rgi2lab is part of the
+[kmerverse](https://bjklab.github.io/kmerverse/).
 
 Documentation, with a worked vignette for each function:
 <https://bjklab.github.io/rgi2lab/>.
