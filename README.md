@@ -1,4 +1,4 @@
-# rgi2lab
+# rgi2lab <a href="https://bjklab.github.io/kmerverse/"><img src="man/figures/logo.png" align="right" height="139" alt="Part of the kmerverse" /></a>
 
 Aggregate and visualize antimicrobial resistance genes found with
 [RGI](https://github.com/arpcard/rgi)'s read-mapping command, `rgi bwt`,
@@ -8,7 +8,8 @@ functions of [sra2lab](https://github.com/bjklab/sra2lab) (`rgi_runs()`,
 `rgi_local()`) leave off. It is the resistance gene counterpart of
 [sylph2lab](https://github.com/bjklab/sylph2lab), for taxonomic profiles,
 and [funprofiler2lab](https://github.com/bjklab/funprofiler2lab), for
-functional profiles.
+functional profiles. rgi2lab is part of the
+[kmerverse](https://bjklab.github.io/kmerverse/).
 
 Documentation, with a worked vignette for each function:
 <https://bjklab.github.io/rgi2lab/>.
